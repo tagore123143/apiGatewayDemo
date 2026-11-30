@@ -1,0 +1,32 @@
+
+server:
+  port: 8080
+
+spring:
+  application:
+    name: apiGatewayDemo
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: employeeservice
+              uri: http://localhost:8082
+              predicates:
+                - Path=/employees/**
+
+            - id: departmentservice
+              uri: http://localhost:8081
+              predicates:
+                - Path=/departments/**
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+
+  endpoint:
+    gateway:
+      access: read-only
